@@ -1,130 +1,180 @@
-# 验收报告（持续更新）
+﻿# new-chrometool 阶段项目报告
 
-## 验收范围
+> 报告日期：2026-04-17  
+> 报告范围：阶段验收 + 试点上线状态
 
-- 连接浏览器、页面会话、基础导航
-- 页面快照与语义定位
-- readiness 判断与安全动作
-- 等待/断言与恢复机制
-- 登录、搜索、表单提交三类流程模板
-- trace 记录与报告输出
+---
 
-## 测试样例
+## 0. 一页总览（先看这里）
 
-- `tests/fixtures/pages/login.html`
-- `tests/fixtures/pages/search.html`
-- `tests/fixtures/pages/form.html`
-- `tests/fixtures/pages/iframe.html`
-- `tests/fixtures/pages/shadow.html`
+### 0.1 当前状态
 
-## 结果摘要
+| 维度 | 结论 |
+|---|---|
+| 项目状态 | 可进入持续试点 |
+| 质量门禁 | 严格门禁 `smoke:gate:ci` 已通过 |
+| 主要风险 | Vue zh-CN click 路径偶发 flaky |
+| 下一阶段 | 稳定性巩固 + 覆盖扩展 |
 
-- 本地测试：`pnpm test` 30/30 files、106/106 tests 通过（2026-04-17）
-- flows 集成测试已启用（本地 fixture，含全局快捷键启用/禁用回归）
-- Shadow DOM / 同源 iframe / `media` 状态等待相关能力已纳入回归
-- 关键能力固定回归：`pnpm test:critical` 8/8 files、41/41 tests 通过（2026-04-17）
-- 构建与测试通过：执行 `pnpm lint` + `pnpm test` 均通过
-- 产品化文档闭环已完成：
-  - `docs/EXTERNAL_CONTRACT.md`
-  - `docs/QUICKSTART_5MIN.md`
-  - `docs/TROUBLESHOOTING.md`
-  - `docs/SITE_PROFILE_GUIDE.md`
-  - `docs/PILOT_QUALITY_GATE.md`
+### 0.2 关键数据（最新）
 
-## 真实 JS 页面验收（2026-04-14，基础站点）
+数据源：`output/real-sites-cn/smoke-latest.json`（runId=`real-sites-cn-1776398054693`）
 
-- 最新报告：`output/real-sites-cn/real-sites-cn-1776161284669.report.json`
-- Runoob Search：通过
-- MDN zh-CN Search：通过
-- Vue zh-CN Search：press 通过，click 偶发失败（输入框未出现，`ELEMENT_NOT_FOUND`）
-- 成功率：5/6（click / press 两条路径）
-- `adjustedSuccessRate`：1（剔除 `vue-zh` click）
-- 功能与性能汇总：`docs/FEATURES_PERFORMANCE_REPORT.md`
+| 指标 | 数值 |
+|---|---:|
+| totalSites | 3 |
+| totalPaths | 6 |
+| successRate | 0.83 |
+| adjustedSuccessRate | 1 |
+| averageSiteDurationMs | 4524 |
+| blockedRate | 0 |
+| smoke gate（ci） | PASS |
 
-### 扩展站点（2026-04-13，--extra-sites）
+---
 
-- 最新报告：`output/real-sites-cn/real-sites-cn-1776091924562.report.json`
-- Bing Search：通过
-- Baidu Search：未通过（反爬安全验证命中，`wappass.baidu.com`）
-- Sogou Search：未通过（反爬 `antispider` 命中）
-- blockedSites：`baidu` / `sogou`
-- 成功率：7/12（click / press 两条路径，含扩展站点）
-- 稳定性判读使用 `adjustedSuccessRate`，`BOT_CHALLENGE` 仅记录在 `blockedSuccessRate`
+## 1. 项目目标（我们要解决什么问题）
 
-- smoke 产物：
-  - 基线：`output/real-sites-cn/smoke-baseline.json`（只在首次生成）
-  - 历史：`output/real-sites-cn/smoke-history.json`（每次追加）
-  - 最新：`output/real-sites-cn/smoke-latest.json`
-  - 对比：`output/real-sites-cn/smoke-compare.json`
-  - 趋势：`output/real-sites-cn/smoke-trend.json`
-  - 标准运行入口：`pnpm smoke:real-sites-cn`
-  - 基线更新入口：`pnpm smoke:real-sites-cn:update-baseline`
-  - 扩展站点入口：`pnpm smoke:real-sites-cn:extra`
-  - 扩展站点配置：`smoke-sites-cn.extra.json`
-  - 口径说明：`docs/SMOKE_BASELINE.md`
-  - 失败聚类字段：`failedPaths` / `failureBuckets` / `flakyPaths`
-  - 调整后成功率：`adjustedSuccessRate`（剔除已知不稳定路径）
-  - 结构摘要：`smoke-latest.json` 含 `results[].paths[].trace` 与 `network`，用于定位单条路径证据
-- 关键修复：
-  - Shadow DOM 深度选择器贯通到快照 / 交互 / readiness
-  - 等待“可见命中”优先，避免隐藏搜索输入框误判
-  - Shadow DOM 文件上传增加 CDP nodeId 回退解析
-- `PageSession.evaluate()` 增加执行上下文瞬态失败自动重试
-- `waitForState()` 新增 `media` 条件，为任务级等待模型打基础
-- Search flow 已可直接复用 smoke 画像配置（多入口/目标/快捷键/URL 模板）
-- 全局快捷键打开搜索入口需显式启用（`openSearchKeysGlobalEnabled`）以降低误触
-- iframe 深度点击增加 frame 坐标补偿，避免点击偏移
+### 1.1 业务目标
 
-## 真实站点全功能验收（2026-04-10）
+- 减少人工网页操作成本。
+- 提高重复流程执行一致性。
+- 支撑对外试点与团队化使用。
 
-- 最新报告：`output/real-sites-full/real-sites-full-1775829123563.report.json`
-- 总用例数：8
-- 成功率：8/8（100%）
-- 覆盖能力：search / login / form / upload / iframe / media
-- 用例：Search=Runoob、MDN zh-CN、Vue zh-CN
-- 用例：Login=PracticeTestAutomation（模拟账号：student / Password123）
-- 用例：Form=Httpbin 表单提交（模拟字段）
-- 用例：Upload=Filebin 文件上传（`tests/fixtures/pages/upload.txt`）
-- 用例：Iframe=W3Schools 结果页输入填充
-- 用例：Media=W3Schools 视频 ready
+### 1.2 技术目标
 
-## 当前结论
+- 构建稳定动作层（safeClick/safeFill/safePress 等）。
+- 构建流程层（login/search/formSubmission）。
+- 建立质量闭环（smoke + gate + baseline + trend + CI）。
+- 通过 MCP 对外暴露能力，支持 Agent 集成。
 
-- 阶段 0~4 的文档与工程闭环已落地
-- 本地 fixture、真实搜索站点、Shadow DOM / iframe / media 基础能力已经形成第一轮可用闭环
-- 项目当前进入“试点准入与持续回归”阶段，可按 `docs/PILOT_QUALITY_GATE.md` 执行上线前门槛与回滚策略
+---
 
-## 试点运行闭环（2026-04-17）
+## 2. 本阶段完成了什么（交付结果）
 
-- 执行：`pnpm smoke:real-sites-cn`
-- 报告：`output/real-sites-cn/real-sites-cn-1776396538159.report.json`
-- 执行：`pnpm smoke:gate:ci`
-- 结果：`FAIL`
-- 失败项：`maxAverageSiteDurationMs`（actual `75822` > threshold `30000`）
-- 其余 gate 检查项全部通过（覆盖、成功率、复杂 DOM、反爬与恢复相关指标均通过）
-- 降级模式补充验证：
-  - `pnpm smoke:gate:ci:degrade:warn` => `FAIL`（同样阻断于 `maxAverageSiteDurationMs`）
-  - `pnpm smoke:gate:ci:degrade:observe` => `WARN`（非阻断）
+### 2.1 已交付能力
 
-结论：
+- 浏览器连接、页面会话、快照、语义定位。
+- readiness 判断、等待/断言、恢复机制。
+- 登录/搜索/表单三类流程模板。
+- trace、错误分层、脱敏策略。
+- smoke 回归链路（latest/history/compare/trend）。
+- CI 门禁与报告归档。
+- MCP Server（stdio）与工具封装。
 
-- 原阻断瓶颈 `maxAverageSiteDurationMs` 已完成修复并通过严格门禁验证。
-- 当前阶段重点转为“连续多轮稳定性观察 + 站点覆盖扩展”。
+### 2.2 完成度评估
 
-## 快速上线策略回切（2026-04-17）
+| 模块 | 状态 | 说明 |
+|---|---|---|
+| 可观测执行 SDK | 完成 | trace + recoverable |
+| 中文站点模板能力 | 完成 | complex DOM + 反爬口径 |
+| 回归与基线服务 | 完成 | gate/profile/report/history |
+| 产品化文档收口 | 完成 | 契约、接入、排障、回滚 |
+| 试点稳定性观察 | 进行中 | 多轮观测与扩展覆盖 |
 
-- 性能优化后重新执行：`pnpm smoke:real-sites-cn`（报告：`output/real-sites-cn/real-sites-cn-1776397610941.report.json`）
-- 门禁复核结果：`pnpm smoke:gate:ci` => `PASS`（`averageSiteDurationMs=6090`，阈值 `<=30000`）
-- 已撤销临时 observe 阻断策略，CI 阻断门禁回切为 `pnpm smoke:gate:ci`
+---
 
-## 已知不稳定路径（作为失败样本保留）
+## 3. 质量怎么样（验证与门禁）
 
-- Vue zh-CN Search：click 路径偶发输入框未出现（`ELEMENT_NOT_FOUND`），保留在 smoke 统计中
+### 3.1 测试结果
 
-## 待补充项
+| 项目 | 命令 | 结果 |
+|---|---|---|
+| 全量测试 | `pnpm test` | 30/30 files，106/106 tests 通过 |
+| 关键回归 | `pnpm test:critical` | 8/8 files，41/41 tests 通过 |
+| 静态检查 | `pnpm lint` | 通过 |
+| 构建 | `pnpm build` | 通过 |
 
-- 失败恢复策略统计与聚类
-- 网络与日志开关带来的性能开销
-- iframe / shadow DOM / media 组合专项回归用例
-- flow 画像抽象与长任务编排能力
-- 更广站点类型的 smoke 覆盖与稳定性统计
+### 3.2 门禁结果
+
+| 门禁项 | 结果 | 解释 |
+|---|---|---|
+| `pnpm smoke:gate:ci` | PASS | 当前可阻断质量门禁可用 |
+| `maxAverageSiteDurationMs` | 4524 <= 30000 | 性能瓶颈已恢复阈值内 |
+
+### 3.3 里程碑变化（核心）
+
+| 时间 | 事件 | 结果 |
+|---|---|---|
+| 2026-04-17（早） | 性能门禁阻断 | 平均耗时超阈值 |
+| 2026-04-17（中） | 性能优化与并发策略调整 | 指标显著下降 |
+| 2026-04-17（晚） | 回切严格门禁 | `smoke:gate:ci` 恢复 PASS |
+
+### 3.4 扩展站点测试（本轮新增）
+
+执行命令：
+
+```bash
+pnpm smoke:real-sites-cn --extra-sites --limit 12 --concurrency 2
+```
+
+报告文件：`output/real-sites-cn/real-sites-cn-1776404304816.report.json`
+
+| 指标 | 数值 |
+|---|---:|
+| totalSites | 12 |
+| totalPaths | 24 |
+| successRate | 0.54 |
+| adjustedSuccessRate | 0.57 |
+| blockedRate | 0.1667 |
+| averageSiteDurationMs | 19931 |
+
+扩展测试结论：
+
+- 扩展站点集显著增加了真实环境复杂度，门禁从“性能问题”转为“失败类型结构问题”。
+- 主要失败层为 `wait`（10/11），主要失败桶为 `TIMEOUT` 与 `BOT_CHALLENGE`。
+- 该结果用于“覆盖扩展诊断”，不替代当前基线门禁口径。
+
+---
+
+## 4. 还存在哪些问题（风险与边界）
+
+### 4.1 已知问题
+
+| 问题 | 影响 | 状态 |
+|---|---|---|
+| Vue zh-CN click 偶发 `ELEMENT_NOT_FOUND` | 影响原始成功率，不影响 adjusted 口径 | 已标记 flaky，持续观察 |
+| 覆盖站点类型仍偏少 | 影响对外推能力 | 持续扩展中 |
+
+### 4.2 明确边界（非承诺项）
+
+- 不承诺绕过所有反爬机制。
+- 不承诺跨域 iframe 的通用破解。
+- flaky 路径不作为稳定 SLA 承诺项。
+
+---
+
+## 5. 下一阶段怎么做（可执行计划）
+
+| 优先级 | 行动项 | 验收标准 |
+|---|---|---|
+| P0 | 扩展站点覆盖并分层统计 | 覆盖增加后门禁仍稳定可判定 |
+| P0 | 增强恢复策略统计聚类 | 可输出策略命中率与收益分析 |
+| P1 | 增加网络/日志开关性能剖析 | 形成耗时分解报告 |
+| P1 | 增补 iframe + shadow + media 组合回归 | 形成固定回归用例 |
+
+---
+
+## 6. 结论（给决策者）
+
+- 项目已达到“工程可用 + 试点可运行”阶段目标。
+- 当前版本可持续用于试点，质量与风险可控。
+- 下一阶段应聚焦“稳定性巩固 + 覆盖扩展”，不建议大规模重构。
+
+---
+
+## 附录：关键资料索引
+
+### A. 文档
+
+- `docs/EXTERNAL_CONTRACT.md`
+- `docs/QUICKSTART_5MIN.md`
+- `docs/TROUBLESHOOTING.md`
+- `docs/SITE_PROFILE_GUIDE.md`
+- `docs/PILOT_QUALITY_GATE.md`
+
+### B. 数据
+
+- `output/real-sites-cn/smoke-latest.json`
+- `output/real-sites-cn/smoke-compare.json`
+- `output/real-sites-cn/smoke-trend.json`
+- `output/real-sites-cn/smoke-history.json`
