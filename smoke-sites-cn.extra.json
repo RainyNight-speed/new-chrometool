@@ -1,0 +1,2704 @@
+[
+  {
+    "id": "baidu",
+    "name": "Baidu Search",
+    "url": "https://www.baidu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": true,
+    "batch": "extra-1",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "selector": "#kw" },
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "#su" },
+        { "text": "百度一下", "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.baidu.com/s?wd={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "wd=" }
+    ]
+  },
+  {
+    "id": "bing-cn",
+    "name": "Bing Search",
+    "url": "https://www.bing.com/?mkt=zh-CN",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": true,
+    "batch": "extra-1",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "selector": "input[name=\"q\"]" },
+        { "role": "textbox" }
+      ],
+      "submitTargets": [
+        { "selector": "#search_icon" },
+        { "selector": "input[type=\"submit\"]" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.bing.com/search?q={query}&mkt=zh-CN"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "sogou",
+    "name": "Sogou Search",
+    "url": "https://www.sogou.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": true,
+    "batch": "extra-1",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "selector": "#query" },
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "#stb" },
+        { "text": "搜狗搜索", "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.sogou.com/web?query={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "query=" }
+    ]
+  },
+  {
+    "id": "so-360",
+    "name": "360 Search",
+    "url": "https://www.so.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.so.com/s?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "zhihu",
+    "name": "Zhihu Search",
+    "url": "https://www.zhihu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.zhihu.com/search?type=content&q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "weibo",
+    "name": "Weibo Search",
+    "url": "https://s.weibo.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://s.weibo.com/weibo?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "bilibili",
+    "name": "Bilibili Search",
+    "url": "https://www.bilibili.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.bilibili.com/all?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "douban",
+    "name": "Douban Search",
+    "url": "https://www.douban.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.douban.com/search?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "jd",
+    "name": "JD Search",
+    "url": "https://www.jd.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.jd.com/Search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "taobao",
+    "name": "Taobao Search",
+    "url": "https://www.taobao.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://s.taobao.com/search?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "tmall",
+    "name": "Tmall Search",
+    "url": "https://www.tmall.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://list.tmall.com/search_product.htm?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "csdn",
+    "name": "CSDN Search",
+    "url": "https://www.csdn.net/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.csdn.net/so/search/s.do?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "juejin",
+    "name": "Juejin Search",
+    "url": "https://juejin.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": true,
+    "batch": "extra-2",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://juejin.cn/search?query={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "query=" }
+    ]
+  },
+  {
+    "id": "segmentfault",
+    "name": "SegmentFault Search",
+    "url": "https://segmentfault.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://segmentfault.com/search?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "cnblogs",
+    "name": "Cnblogs Search",
+    "url": "https://www.cnblogs.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://zzk.cnblogs.com/s/blogpost?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "oschina",
+    "name": "OSChina Search",
+    "url": "https://www.oschina.net/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.oschina.net/search?scope=project&q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "gitee",
+    "name": "Gitee Search",
+    "url": "https://gitee.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.gitee.com/?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "github",
+    "name": "GitHub Search",
+    "url": "https://github.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://github.com/search?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "stackoverflow",
+    "name": "StackOverflow Search",
+    "url": "https://stackoverflow.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://stackoverflow.com/search?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "jianshu",
+    "name": "Jianshu Search",
+    "url": "https://www.jianshu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.jianshu.com/search?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "51cto",
+    "name": "51CTO Search",
+    "url": "https://www.51cto.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.51cto.com/?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "infoq-cn",
+    "name": "InfoQ Search",
+    "url": "https://www.infoq.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.infoq.cn/search?query={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "query=" }
+    ]
+  },
+  {
+    "id": "baidu-baike",
+    "name": "Baidu Baike Search",
+    "url": "https://baike.baidu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-3",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://baike.baidu.com/search/word?word={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "word=" }
+    ]
+  },
+  {
+    "id": "baike-360",
+    "name": "360 Baike Search",
+    "url": "https://baike.so.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://baike.so.com/search/?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "wikipedia-zh",
+    "name": "Wikipedia Zh Search",
+    "url": "https://zh.wikipedia.org/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://zh.wikipedia.org/wiki/Special:Search?search={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "search=" }
+    ]
+  },
+  {
+    "id": "baidu-zhidao",
+    "name": "Baidu Zhidao Search",
+    "url": "https://zhidao.baidu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://zhidao.baidu.com/search?word={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "word=" }
+    ]
+  },
+  {
+    "id": "baidu-tieba",
+    "name": "Baidu Tieba Search",
+    "url": "https://tieba.baidu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://tieba.baidu.com/f?kw={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "kw=" }
+    ]
+  },
+  {
+    "id": "baidu-wenku",
+    "name": "Baidu Wenku Search",
+    "url": "https://wenku.baidu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://wenku.baidu.com/search?word={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "word=" }
+    ]
+  },
+  {
+    "id": "douban-book",
+    "name": "Douban Book Search",
+    "url": "https://book.douban.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://book.douban.com/subject_search?search_text={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "search_text=" }
+    ]
+  },
+  {
+    "id": "douban-movie",
+    "name": "Douban Movie Search",
+    "url": "https://movie.douban.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://movie.douban.com/subject_search?search_text={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "search_text=" }
+    ]
+  },
+  {
+    "id": "douban-music",
+    "name": "Douban Music Search",
+    "url": "https://music.douban.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://music.douban.com/subject_search?search_text={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "search_text=" }
+    ]
+  },
+  {
+    "id": "guokr",
+    "name": "Guokr Search",
+    "url": "https://www.guokr.com/",
+    "keyword": "OpenAI",
+    "difficulty": "easy",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.guokr.com/search/all/?wd={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "wd=" }
+    ]
+  },
+  {
+    "id": "zhihu-column",
+    "name": "Zhihu Column Search",
+    "url": "https://www.zhihu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-4",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.zhihu.com/search?type=column&q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "tencent-video",
+    "name": "Tencent Video Search",
+    "url": "https://v.qq.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://v.qq.com/x/search/?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "iqiyi",
+    "name": "iQiyi Search",
+    "url": "https://www.iqiyi.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.iqiyi.com/so/q_{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q_" }
+    ]
+  },
+  {
+    "id": "youku",
+    "name": "Youku Search",
+    "url": "https://www.youku.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.youku.com/search_video/q_{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q_" }
+    ]
+  },
+  {
+    "id": "sohu-video",
+    "name": "Sohu Video Search",
+    "url": "https://tv.sohu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.tv.sohu.com/mts?wd={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "wd=" }
+    ]
+  },
+  {
+    "id": "mgtv",
+    "name": "MangoTV Search",
+    "url": "https://www.mgtv.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.mgtv.com/so?k={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "k=" }
+    ]
+  },
+  {
+    "id": "kuaishou",
+    "name": "Kuaishou Search",
+    "url": "https://www.kuaishou.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.kuaishou.com/search/video?searchKey={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "searchKey=" }
+    ]
+  },
+  {
+    "id": "douyin",
+    "name": "Douyin Search",
+    "url": "https://www.douyin.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.douyin.com/search/{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/search/" }
+    ]
+  },
+  {
+    "id": "ixigua",
+    "name": "Xigua Search",
+    "url": "https://www.ixigua.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.ixigua.com/search/{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/search/" }
+    ]
+  },
+  {
+    "id": "acfun",
+    "name": "AcFun Search",
+    "url": "https://www.acfun.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.acfun.cn/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "pptv",
+    "name": "PPTV Search",
+    "url": "https://www.pptv.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-5",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.pptv.com/s_video?kw={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "kw=" }
+    ]
+  },
+  {
+    "id": "qq-music",
+    "name": "QQ Music Search",
+    "url": "https://y.qq.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://y.qq.com/n/ryqq/search?w={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "w=" }
+    ]
+  },
+  {
+    "id": "netease-music",
+    "name": "NetEase Music Search",
+    "url": "https://music.163.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://music.163.com/#/search/m/?s={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "s=" }
+    ]
+  },
+  {
+    "id": "kuwo",
+    "name": "Kuwo Search",
+    "url": "https://www.kuwo.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.kuwo.cn/search/list?key={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "key=" }
+    ]
+  },
+  {
+    "id": "kugou",
+    "name": "Kugou Search",
+    "url": "https://www.kugou.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.kugou.com/yy/html/search.html#searchType=song&searchKeyWord={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "searchKeyWord=" }
+    ]
+  },
+  {
+    "id": "migu-music",
+    "name": "Migu Music Search",
+    "url": "https://music.migu.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://music.migu.cn/v3/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "ximalaya",
+    "name": "Ximalaya Search",
+    "url": "https://www.ximalaya.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.ximalaya.com/search/{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/search/" }
+    ]
+  },
+  {
+    "id": "lizhi",
+    "name": "Lizhi Search",
+    "url": "https://www.lizhi.fm/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.lizhi.fm/search?key={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "key=" }
+    ]
+  },
+  {
+    "id": "qingting",
+    "name": "Qingting Search",
+    "url": "https://www.qingting.fm/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.qingting.fm/search/{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/search/" }
+    ]
+  },
+  {
+    "id": "5sing",
+    "name": "5sing Search",
+    "url": "https://5sing.kugou.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://5sing.kugou.com/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "qq-kg",
+    "name": "QQ Karaoke Search",
+    "url": "https://kg.qq.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-6",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://kg.qq.com/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "suning",
+    "name": "Suning Search",
+    "url": "https://www.suning.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.suning.com/{query}/"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "search.suning.com" }
+    ]
+  },
+  {
+    "id": "pinduoduo",
+    "name": "Pinduoduo Search",
+    "url": "https://www.pinduoduo.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://mobile.yangkeduo.com/search_result.html?search_key={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "search_key=" }
+    ]
+  },
+  {
+    "id": "vip",
+    "name": "VIP Search",
+    "url": "https://www.vip.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.vip.com/search-1-0-0.html?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "dangdang",
+    "name": "Dangdang Search",
+    "url": "http://www.dangdang.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "http://search.dangdang.com/?key={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "key=" }
+    ]
+  },
+  {
+    "id": "a1688",
+    "name": "1688 Search",
+    "url": "https://www.1688.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://s.1688.com/selloffer/offer_search.htm?keywords={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keywords=" }
+    ]
+  },
+  {
+    "id": "xiaomi",
+    "name": "Xiaomi Search",
+    "url": "https://www.mi.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.mi.com/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "xiaomi-youpin",
+    "name": "Xiaomi Youpin Search",
+    "url": "https://www.xiaomiyoupin.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.xiaomiyoupin.com/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "huawei",
+    "name": "Huawei Search",
+    "url": "https://consumer.huawei.com/cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://consumer.huawei.com/cn/search/?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "lenovo",
+    "name": "Lenovo Search",
+    "url": "https://www.lenovo.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.lenovo.com.cn/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "gome",
+    "name": "Gome Search",
+    "url": "https://www.gome.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-7",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.gome.com.cn/search?question={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "question=" }
+    ]
+  },
+  {
+    "id": "ctrip-hotels",
+    "name": "Ctrip Hotels Search",
+    "url": "https://www.ctrip.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://hotels.ctrip.com/hotels/list?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "fliggy",
+    "name": "Fliggy Search",
+    "url": "https://www.fliggy.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.fliggy.com/search?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "mafengwo",
+    "name": "Mafengwo Search",
+    "url": "https://www.mafengwo.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.mafengwo.cn/search/s.php?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "qyer",
+    "name": "Qyer Search",
+    "url": "https://www.qyer.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.qyer.com/?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "meituan",
+    "name": "Meituan Search",
+    "url": "https://www.meituan.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.meituan.com/s/{query}/"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/s/" }
+    ]
+  },
+  {
+    "id": "dianping",
+    "name": "Dianping Search",
+    "url": "https://www.dianping.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.dianping.com/search/keyword/1/0_{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/0_" }
+    ]
+  },
+  {
+    "id": "58",
+    "name": "58 Search",
+    "url": "https://www.58.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://sh.58.com/sou/?key={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "key=" }
+    ]
+  },
+  {
+    "id": "lianjia",
+    "name": "Lianjia Search",
+    "url": "https://www.lianjia.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://bj.lianjia.com/ershoufang/rs{query}/"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/rs" }
+    ]
+  },
+  {
+    "id": "anjuke",
+    "name": "Anjuke Search",
+    "url": "https://www.anjuke.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://bj.anjuke.com/sale/?kw={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "kw=" }
+    ]
+  },
+  {
+    "id": "qunar",
+    "name": "Qunar Search",
+    "url": "https://www.qunar.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-8",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.qunar.com/site/zh/search?query={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "query=" }
+    ]
+  },
+  {
+    "id": "amap",
+    "name": "Amap Search",
+    "url": "https://www.amap.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.amap.com/search?query={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "query=" }
+    ]
+  },
+  {
+    "id": "baidu-map",
+    "name": "Baidu Map Search",
+    "url": "https://map.baidu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://map.baidu.com/?query={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "query=" }
+    ]
+  },
+  {
+    "id": "tencent-map",
+    "name": "Tencent Map Search",
+    "url": "https://map.qq.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://map.qq.com/?search={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "search=" }
+    ]
+  },
+  {
+    "id": "xueqiu",
+    "name": "Xueqiu Search",
+    "url": "https://xueqiu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://xueqiu.com/k?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "eastmoney",
+    "name": "EastMoney Search",
+    "url": "https://www.eastmoney.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.eastmoney.com/web/s?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "tonghuashun",
+    "name": "Tonghuashun Search",
+    "url": "https://www.10jqka.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.10jqka.com.cn/search/index.php?searchword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "searchword=" }
+    ]
+  },
+  {
+    "id": "hexun",
+    "name": "Hexun Search",
+    "url": "https://www.hexun.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.hexun.com/?key={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "key=" }
+    ]
+  },
+  {
+    "id": "huxiu",
+    "name": "Huxiu Search",
+    "url": "https://www.huxiu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.huxiu.com/search.html?s={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "s=" }
+    ]
+  },
+  {
+    "id": "36kr",
+    "name": "36Kr Search",
+    "url": "https://36kr.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://36kr.com/search/articles/{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/search/" }
+    ]
+  },
+  {
+    "id": "smzdm",
+    "name": "SMZDM Search",
+    "url": "https://www.smzdm.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-9",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.smzdm.com/?s={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "s=" }
+    ]
+  },
+  {
+    "id": "sohu-news",
+    "name": "Sohu Search",
+    "url": "https://www.sohu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.sohu.com/?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "sina-search",
+    "name": "Sina Search",
+    "url": "https://www.sina.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.sina.com.cn/?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "ifeng-search",
+    "name": "Ifeng Search",
+    "url": "https://www.ifeng.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.ifeng.com/sofeng/search.action?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "toutiao-search",
+    "name": "Toutiao Search",
+    "url": "https://www.toutiao.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.toutiao.com/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "baidu-news",
+    "name": "Baidu News Search",
+    "url": "https://news.baidu.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://news.baidu.com/ns?word={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "word=" }
+    ]
+  },
+  {
+    "id": "people-search",
+    "name": "People Search",
+    "url": "http://search.people.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "http://search.people.com.cn/cnpeople/search.do?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "chinanews-search",
+    "name": "ChinaNews Search",
+    "url": "https://www.chinanews.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://sou.chinanews.com/search.do?q={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "q=" }
+    ]
+  },
+  {
+    "id": "thepaper-search",
+    "name": "ThePaper Search",
+    "url": "https://www.thepaper.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://www.thepaper.cn/searchResult?id={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "id=" }
+    ]
+  },
+  {
+    "id": "caixin-search",
+    "name": "Caixin Search",
+    "url": "https://www.caixin.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://search.caixin.com/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "nbd-search",
+    "name": "NBD Search",
+    "url": "https://www.nbd.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-10",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://so.nbd.com.cn/articles/search?query={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "query=" }
+    ]
+  },
+  {
+    "id": "tencent-appstore",
+    "name": "Tencent App Store Search",
+    "url": "https://sj.qq.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-11",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://sj.qq.com/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "360-appstore",
+    "name": "360 App Store Search",
+    "url": "https://zhushou.360.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-11",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://zhushou.360.cn/search/index/?kw={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "kw=" }
+    ]
+  },
+  {
+    "id": "huawei-appgallery",
+    "name": "Huawei AppGallery Search",
+    "url": "https://appgallery.huawei.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-11",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://appgallery.huawei.com/#/search/{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/search/" }
+    ]
+  },
+  {
+    "id": "xiaomi-appstore",
+    "name": "Xiaomi App Store Search",
+    "url": "https://app.mi.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-11",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://app.mi.com/searchAll?keywords={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keywords=" }
+    ]
+  },
+  {
+    "id": "oppo-appstore",
+    "name": "OPPO App Store Search",
+    "url": "https://store.oppo.com/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-11",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://store.oppo.com/cn/app/search?keyword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "keyword=" }
+    ]
+  },
+  {
+    "id": "vivo-appstore",
+    "name": "Vivo App Store Search",
+    "url": "https://www.vivo.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-11",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://appstore.vivo.com.cn/#/search/{query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "/search/" }
+    ]
+  },
+  {
+    "id": "zol-search",
+    "name": "ZOL Search",
+    "url": "https://www.zol.com.cn/",
+    "keyword": "OpenAI",
+    "difficulty": "hard",
+    "enabled": false,
+    "batch": "extra-11",
+    "profile": {
+      "directNavigatePreferred": true,
+      "directNavigateOnly": true,
+      "directNavigateOnMissingInput": true,
+      "inputTargets": [
+        { "role": "textbox" },
+        { "role": "searchbox" }
+      ],
+      "submitTargets": [
+        { "selector": "button[type=\"submit\"]" },
+        { "role": "button" }
+      ],
+      "submitMode": "auto",
+      "searchUrlTemplate": "https://detail.zol.com.cn/index.php?c=SearchList&kword={query}"
+    },
+    "waitFor": [
+      { "kind": "url", "url": "kword=" }
+    ]
+  }
+]

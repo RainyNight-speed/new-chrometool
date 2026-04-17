@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shadow DOM Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+      }
+      #host {
+        border: 1px dashed #999;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Shadow DOM Form</h1>
+    <p>The controls below are rendered inside a shadow root.</p>
+    <div id="host"></div>
+    <div id="status">
+      <div id="status-input"></div>
+      <div id="status-select"></div>
+      <div id="status-upload"></div>
+      <div id="status-click"></div>
+    </div>
+
+    <script>
+      const host = document.getElementById('host');
+      const statusInput = document.getElementById('status-input');
+      const statusSelect = document.getElementById('status-select');
+      const statusUpload = document.getElementById('status-upload');
+      const statusClick = document.getElementById('status-click');
+      const root = host.attachShadow({ mode: 'open' });
+
+      const wrapper = document.createElement('div');
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.id = 'shadow-email';
+      input.type = 'email';
+      input.placeholder = 'name@shadow.local';
+      label.textContent = 'Shadow email';
+      label.setAttribute('for', 'shadow-email');
+      label.appendChild(input);
+
+      const selectLabel = document.createElement('label');
+      const select = document.createElement('select');
+      select.id = 'shadow-choice';
+      select.appendChild(new Option('Alpha', 'alpha'));
+      select.appendChild(new Option('Beta', 'beta'));
+      select.appendChild(new Option('Gamma', 'gamma'));
+      selectLabel.textContent = 'Shadow choice';
+      selectLabel.setAttribute('for', 'shadow-choice');
+      selectLabel.appendChild(select);
+
+      const uploadLabel = document.createElement('label');
+      const upload = document.createElement('input');
+      upload.id = 'shadow-file';
+      upload.type = 'file';
+      uploadLabel.textContent = 'Shadow file';
+      uploadLabel.setAttribute('for', 'shadow-file');
+      uploadLabel.appendChild(upload);
+
+      const button = document.createElement('button');
+      button.id = 'shadow-submit';
+      button.textContent = 'Submit shadow';
+
+      button.addEventListener('click', () => {
+        statusClick.textContent = 'Shadow submitted';
+      });
+
+      input.addEventListener('input', () => {
+        statusInput.textContent = `Input: ${input.value}`;
+      });
+
+      select.addEventListener('change', () => {
+        statusSelect.textContent = `Selected: ${select.value}`;
+      });
+
+      upload.addEventListener('change', () => {
+        const name = upload.files && upload.files.length ? upload.files[0].name : 'none';
+        statusUpload.textContent = `Uploaded: ${name}`;
+      });
+
+      wrapper.appendChild(label);
+      wrapper.appendChild(selectLabel);
+      wrapper.appendChild(uploadLabel);
+      wrapper.appendChild(button);
+      root.appendChild(wrapper);
+    </script>
+  </body>
+</html>

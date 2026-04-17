@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Form Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      label {
+        display: block;
+        margin: 12px 0 6px;
+      }
+      input,
+      select {
+        width: 320px;
+        padding: 8px;
+      }
+      button {
+        margin-top: 16px;
+        padding: 8px 12px;
+      }
+      #success {
+        margin-top: 12px;
+        color: #0a5;
+      }
+      .error {
+        color: #b00;
+        display: none;
+      }
+      .error.visible {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Submission</h1>
+    <form id="demo-form">
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" placeholder="Jane Doe" />
+
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="">Choose</option>
+        <option value="alpha">Alpha</option>
+        <option value="beta">Beta</option>
+      </select>
+
+      <label for="attachment">Attachment</label>
+      <input id="attachment" type="file" />
+
+      <div id="error" class="error">Please fill required fields</div>
+      <button id="submit" type="button">Submit</button>
+      <div id="success" role="status"></div>
+    </form>
+
+    <script>
+      const submit = document.getElementById('submit');
+      const name = document.getElementById('fullName');
+      const category = document.getElementById('category');
+      const error = document.getElementById('error');
+      const success = document.getElementById('success');
+
+      submit.addEventListener('click', () => {
+        success.textContent = '';
+        if (!name.value || !category.value) {
+          error.classList.add('visible');
+          return;
+        }
+        error.classList.remove('visible');
+        success.textContent = 'Submitted';
+      });
+    </script>
+  </body>
+</html>

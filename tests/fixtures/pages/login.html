@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Login Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      .panel {
+        max-width: 420px;
+        border: 1px solid #ddd;
+        padding: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 8px;
+      }
+      button {
+        padding: 8px 12px;
+      }
+      #status {
+        margin-top: 12px;
+        color: #0a5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <h1>Sign in</h1>
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="name@example.com" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Your password" />
+
+      <button id="submit">Log in</button>
+      <div id="status"></div>
+    </div>
+
+    <script>
+      const submit = document.getElementById('submit');
+      const status = document.getElementById('status');
+      submit.addEventListener('click', () => {
+        status.textContent = 'Logged in';
+      });
+    </script>
+  </body>
+</html>

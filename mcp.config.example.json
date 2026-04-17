@@ -1,0 +1,13 @@
+﻿{
+  "mcpServers": {
+    "new-chrometool": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/new-chrometool/dist/mcp-server.js"
+      ],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Search Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      #results {
+        margin-top: 16px;
+      }
+      .result {
+        padding: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Search Demo</h1>
+    <label for="query">Search</label>
+    <input id="query" type="search" placeholder="Type a keyword" />
+    <button id="search">Search</button>
+
+    <div id="results"></div>
+
+    <script>
+      const button = document.getElementById('search');
+      const query = document.getElementById('query');
+      const results = document.getElementById('results');
+
+      button.addEventListener('click', () => {
+        results.textContent = 'Loading...';
+        setTimeout(() => {
+          results.innerHTML = '';
+          const value = query.value.trim() || 'empty';
+          const item = document.createElement('div');
+          item.className = 'result';
+          item.textContent = `Result for ${value}`;
+          results.appendChild(item);
+        }, 300);
+      });
+    </script>
+  </body>
+</html>

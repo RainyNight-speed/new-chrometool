@@ -1,0 +1,76 @@
+{
+  "base": {
+    "minTotalPaths": 6,
+    "minAdjustedSuccessRate": 0.6,
+    "maxUnblockedFailureRate": 0.2,
+    "maxBlockedRate": 0.5,
+    "maxAverageSiteDurationMs": 30000,
+    "maxBotSuspectedRate": 0.6,
+    "maxBotSignalCount": 24
+  },
+  "profiles": {
+    "ci": {
+      "minAdjustedSuccessRate": 0.55,
+      "minDomDetectionCoverage": 0.3,
+      "minComplexDomSuccessRate": 0.4,
+      "maxComplexDomRegressionFlags": 1,
+      "maxComplexDomRegressionReasonHits": {
+        "COVERAGE_DROP": 0
+      },
+      "maxBlockedRate": 0.6,
+      "maxFailureLayerRate": {
+        "wait": 0.4,
+        "locator": 0.2
+      },
+      "maxRecoveryStrategyHits": {
+        "wait-layer-strategy": 12
+      }
+    },
+    "ci-strict": {
+      "minAdjustedSuccessRate": 0.65,
+      "minDomDetectionCoverage": 0.5,
+      "minComplexDomSuccessRate": 0.6,
+      "maxComplexDomRegressionFlags": 0,
+      "maxComplexDomRegressionReasonHits": {
+        "COVERAGE_DROP": 0,
+        "DROP_FROM_PREV": 0
+      },
+      "maxBlockedRate": 0.5,
+      "maxFailureLayerRate": {
+        "wait": 0.3,
+        "locator": 0.17
+      },
+      "maxRecoveryStrategyHits": {
+        "wait-layer-strategy": 8
+      }
+    },
+    "ci-warn": {
+      "minAdjustedSuccessRate": 0.5,
+      "minDomDetectionCoverage": 0.2,
+      "minComplexDomSuccessRate": 0.3,
+      "maxComplexDomRegressionFlags": 1,
+      "maxComplexDomRegressionReasonHits": {
+        "COVERAGE_DROP": 1
+      },
+      "maxBlockedRate": 0.7,
+      "maxFailureLayerRate": {
+        "wait": 0.5,
+        "locator": 0.25
+      },
+      "maxRecoveryStrategyHits": {
+        "wait-layer-strategy": 16
+      },
+      "warnOnlyChecks": [
+        "minAdjustedSuccessRate",
+        "minDomDetectionCoverage",
+        "minComplexDomSuccessRate",
+        "maxComplexDomRegressionFlags",
+        "maxComplexDomRegressionReasonHits:COVERAGE_DROP",
+        "maxBlockedRate",
+        "maxFailureLayerRate:wait",
+        "maxFailureLayerRate:locator",
+        "maxRecoveryStrategyHits:wait-layer-strategy"
+      ]
+    }
+  }
+}

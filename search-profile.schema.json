@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://new-chrometool.local/search-profile.schema.json",
+  "title": "Search Profile",
+  "$ref": "#/$defs/searchProfile",
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "positiveNumber": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "targetDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "placeholder": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "contextText": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "selector": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "type": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "targetDescriptorArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/targetDescriptor"
+      }
+    },
+    "searchProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "openSearch": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/targetDescriptor"
+            },
+            {
+              "$ref": "#/$defs/targetDescriptorArray"
+            }
+          ]
+        },
+        "openSearchKeys": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "openSearchKeysGlobal": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "openSearchKeysGlobalEnabled": {
+          "type": "boolean"
+        },
+        "openSearchTimeoutMs": {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        "searchUrlTemplate": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "directNavigatePreferred": {
+          "type": "boolean"
+        },
+        "directNavigateOnly": {
+          "type": "boolean"
+        },
+        "directNavigateOnMissingInput": {
+          "type": "boolean"
+        },
+        "inputTargets": {
+          "$ref": "#/$defs/targetDescriptorArray"
+        },
+        "inputComboboxTargets": {
+          "$ref": "#/$defs/targetDescriptorArray"
+        },
+        "inputOptionTargets": {
+          "$ref": "#/$defs/targetDescriptorArray"
+        },
+        "inputOptionPanelSelectors": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "submitTargets": {
+          "$ref": "#/$defs/targetDescriptorArray"
+        },
+        "submitMode": {
+          "enum": ["click", "pressEnter", "auto"]
+        },
+        "success": {
+          "type": "object"
+        },
+        "successTimeoutMs": {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        "successIntervalMs": {
+          "$ref": "#/$defs/positiveNumber"
+        }
+      }
+    }
+  }
+}

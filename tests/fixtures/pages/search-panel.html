@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Search Panel Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+
+      #search-panel {
+        display: none;
+        margin-top: 16px;
+      }
+
+      #search-panel.open {
+        display: block;
+      }
+
+      #results {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="open-search">Open Search</button>
+
+    <div id="search-panel" role="dialog" aria-label="Search Panel"></div>
+
+    <div id="results"></div>
+
+    <script>
+      const openButton = document.getElementById('open-search');
+      const panel = document.getElementById('search-panel');
+      let query = null;
+      let submit = null;
+      const results = document.getElementById('results');
+
+      const renderResults = () => {
+        const value = query ? query.value.trim() || 'empty' : 'empty';
+        results.textContent = `Result for ${value}`;
+      };
+
+      const shouldHideSubmit = () => window.__hideSubmit === true;
+
+      const openPanel = () => {
+        if (!query) {
+          const label = document.createElement('label');
+          label.setAttribute('for', 'panel-query');
+          label.textContent = 'Search docs';
+          query = document.createElement('input');
+          query.id = 'panel-query';
+          query.type = 'search';
+          query.placeholder = 'Search docs';
+          submit = document.createElement('button');
+          submit.id = 'panel-submit';
+          submit.textContent = 'Go';
+          panel.append(label, query, submit);
+          submit.addEventListener('click', renderResults);
+          query.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+              renderResults();
+            }
+          });
+          if (shouldHideSubmit()) {
+            submit.style.display = 'none';
+          }
+        }
+        panel.classList.add('open');
+        query.focus();
+      };
+
+      openButton.addEventListener('click', openPanel);
+
+      document.addEventListener('keydown', (event) => {
+        const target = event.target;
+        const tag = target instanceof HTMLElement ? target.tagName : '';
+        if (event.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          event.preventDefault();
+          openPanel();
+        }
+      });
+
+      if (submit) {
+        submit.addEventListener('click', renderResults);
+      }
+
+      if (query) {
+        query.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            renderResults();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

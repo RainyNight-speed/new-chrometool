@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Component Select Form Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+      }
+
+      #category-panel {
+        display: none;
+        list-style: none;
+        margin: 4px 0 0;
+        padding: 0;
+        width: 220px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      #category-panel.open {
+        display: block;
+      }
+
+      #category-panel li {
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+
+      #category-panel li:hover {
+        background: #f5f5f5;
+      }
+
+      #status {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="demo-form">
+      <div>
+        <label for="full-name">Full name</label>
+        <input id="full-name" type="text" />
+      </div>
+      <div style="margin-top: 10px;">
+        <label id="category-label">Category</label>
+        <div
+          id="category-combobox"
+          role="combobox"
+          aria-labelledby="category-label"
+          aria-controls="category-panel"
+          aria-expanded="false"
+          tabindex="0"
+        >
+          Select category
+        </div>
+        <ul id="category-panel" role="listbox">
+          <li role="option" data-value="alpha">alpha</li>
+          <li role="option" data-value="beta">beta</li>
+          <li role="option" data-value="gamma">gamma</li>
+        </ul>
+      </div>
+      <button id="submit-btn" type="submit" style="margin-top: 12px;">Submit</button>
+    </form>
+    <div id="status"></div>
+
+    <script>
+      const form = document.getElementById('demo-form');
+      const combobox = document.getElementById('category-combobox');
+      const panel = document.getElementById('category-panel');
+      const status = document.getElementById('status');
+      const options = Array.from(panel.querySelectorAll('[role="option"]'));
+      let selectedCategory = '';
+
+      const openPanel = () => {
+        panel.classList.add('open');
+        combobox.setAttribute('aria-expanded', 'true');
+      };
+
+      const closePanel = () => {
+        panel.classList.remove('open');
+        combobox.setAttribute('aria-expanded', 'false');
+      };
+
+      combobox.addEventListener('click', openPanel);
+      combobox.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openPanel();
+        }
+      });
+
+      options.forEach((option) => {
+        option.addEventListener('click', () => {
+          selectedCategory = option.getAttribute('data-value') || '';
+          combobox.textContent = selectedCategory;
+          closePanel();
+        });
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const nameInput = document.getElementById('full-name');
+        const fullName = nameInput.value.trim();
+        status.textContent = fullName && selectedCategory
+          ? `Submitted ${fullName} / ${selectedCategory}`
+          : 'Missing field';
+      });
+    </script>
+  </body>
+</html>

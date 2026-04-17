@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iframe Shadow Media Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+      }
+      iframe {
+        width: 100%;
+        height: 280px;
+        border: 1px solid #999;
+      }
+      .frame-box {
+        border: 1px solid #ddd;
+        padding: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Combo Fixture</h1>
+    <p>Iframe + shadow DOM + media readiness in one page.</p>
+    <div class="frame-box">
+      <iframe
+        id="combo-frame"
+        title="Combo Frame"
+        name="combo-frame"
+        srcdoc="<!doctype html><html lang='en'><head><meta charset='utf-8' /><title>Iframe Shadow Media Child</title><style>body{font-family:Arial, sans-serif;margin:16px;}#shadow-host{border:1px dashed #999;padding:12px;margin-top:12px;}#shadow-status{margin-top:8px;color:#0a5;}#demo-video{width:240px;height:140px;background:#111;display:block;}</style></head><body><h2>Child Panel</h2><video id='demo-video' muted></video><div id='shadow-host'></div><div id='shadow-status'></div><script>var host=document.getElementById('shadow-host');var status=document.getElementById('shadow-status');var root=host.attachShadow({mode:'open'});var label=document.createElement('label');label.setAttribute('for','shadow-note');label.textContent='Shadow note';var input=document.createElement('input');input.id='shadow-note';input.type='text';input.placeholder='Type something';var button=document.createElement('button');button.id='shadow-save';button.textContent='Save note';label.appendChild(input);root.append(label,button);input.addEventListener('input',function(){status.textContent='Note: '+input.value;});button.addEventListener('click',function(){status.textContent='Saved: '+input.value;});var video=document.getElementById('demo-video');var currentTime=0;var duration=60;var defineReadable=function(prop,getter){Object.defineProperty(video,prop,{get:getter,configurable:true});};defineReadable('paused',function(){return false;});defineReadable('ended',function(){return false;});defineReadable('readyState',function(){return 4;});defineReadable('duration',function(){return duration;});defineReadable('currentTime',function(){return currentTime;});setInterval(function(){currentTime=Math.min(duration,currentTime+1);},200);</script></body></html>"
+      ></iframe>
+    </div>
+  </body>
+</html>

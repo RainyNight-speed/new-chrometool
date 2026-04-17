@@ -1,0 +1,66 @@
+{
+  "name": "new-chrometool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Task-oriented JS web automation toolkit built on Chrome DevTools Protocol.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.2",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/demo/minimal-cdp-demo.ts",
+    "demo": "tsx src/demo/minimal-cdp-demo.ts",
+    "demo:flows": "tsx src/demo/flow-demo.ts",
+    "demo:real-sites": "tsx src/demo/real-sites.ts",
+    "demo:real-sites-cn": "tsx src/demo/real-sites-cn.ts",
+    "smoke:real-sites-cn": "tsx src/demo/real-sites-cn.ts",
+    "smoke:real-sites-cn:update-baseline": "tsx src/demo/real-sites-cn.ts --update-baseline",
+    "smoke:real-sites-cn:extra": "tsx src/demo/real-sites-cn.ts --extra-sites",
+    "smoke:baseline:audit": "tsx src/demo/show-baseline-audit.ts --audit-file output/real-sites-cn/smoke-baseline-audit.json --limit 20",
+    "smoke:history:prune": "tsx src/demo/prune-smoke-history.ts --history output/real-sites-cn/smoke-history.json --keep-days 14 --keep-count 60",
+    "smoke:template:suggest": "tsx src/demo/generate-smoke-template-suggestions.ts --latest output/real-sites-cn/smoke-latest.json --output output/real-sites-cn/smoke-template-suggestions.json",
+    "smoke:report": "tsx src/demo/generate-smoke-report.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json --templates output/real-sites-cn/smoke-template-suggestions.json --threshold-config smoke-gate.thresholds.json --threshold-profile ci --output-json output/real-sites-cn/smoke-report.json --output-markdown output/real-sites-cn/smoke-report.md",
+    "smoke:gate": "tsx src/demo/smoke-gate.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json",
+    "smoke:gate:validate-config": "tsx src/demo/validate-smoke-gate-config.ts --config smoke-gate.thresholds.json --schema smoke-gate.thresholds.schema.json",
+    "smoke:gate:ci": "tsx src/demo/smoke-gate.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json --threshold-config smoke-gate.thresholds.json --threshold-profile ci",
+    "smoke:gate:ci:strict": "tsx src/demo/smoke-gate.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json --threshold-config smoke-gate.thresholds.json --threshold-profile ci-strict",
+    "smoke:gate:ci:warn": "tsx src/demo/smoke-gate.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json --threshold-config smoke-gate.thresholds.json --threshold-profile ci-warn",
+    "smoke:gate:ci:degrade:strict": "tsx src/demo/smoke-gate.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json --threshold-config smoke-gate.thresholds.json --threshold-profile ci --degrade-mode strict",
+    "smoke:gate:ci:degrade:warn": "tsx src/demo/smoke-gate.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json --threshold-config smoke-gate.thresholds.json --threshold-profile ci --degrade-mode warn",
+    "smoke:gate:ci:degrade:observe": "tsx src/demo/smoke-gate.ts --latest output/real-sites-cn/smoke-latest.json --compare output/real-sites-cn/smoke-compare.json --trend output/real-sites-cn/smoke-trend.json --threshold-config smoke-gate.thresholds.json --threshold-profile ci --degrade-mode observe",
+    "search:profile:validate": "tsx src/demo/validate-search-profile.ts --sites-file smoke-sites-cn.extra.json --schema search-profile.schema.json",
+    "cli": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp-server.ts",
+    "build": "tsc -p tsconfig.json",
+    "test:critical": "vitest run tests/cli/runtime-controls.test.ts tests/integration/flows.test.ts tests/integration/mixed-dom-search-flow.test.ts tests/recovery/with-recovery.test.ts tests/shared/error-redaction.test.ts tests/smoke/smoke-gate.test.ts tests/smoke/smoke-gate-degrade-policy.test.ts tests/trace/trace-recorder.test.ts",
+    "test": "vitest run",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "bin": {
+    "new-chrometool": "dist/cli.js",
+    "new-chrometool-mcp": "dist/mcp-server.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "chrome-launcher": "^1.2.1",
+    "chrome-remote-interface": "^0.34.0"
+  },
+  "devDependencies": {
+    "@types/chrome-remote-interface": "^0.33.0",
+    "@types/node": "^25.5.2",
+    "devtools-protocol": "^0.0.1608973",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.4"
+  }
+}

@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iframe Shadow Search</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      iframe {
+        width: 720px;
+        height: 280px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe
+      id="mixed-search-frame"
+      title="mixed-search"
+      srcdoc="<!doctype html><html lang='en'><head><meta charset='utf-8' /><title>Mixed Search Child</title><style>body{font-family:Arial,sans-serif;margin:0;}.wrap{padding:12px;}#result{margin-top:10px;}</style></head><body><div id='shadow-search-host'></div><script>var host=document.getElementById('shadow-search-host');var root=host.attachShadow({mode:'open'});root.innerHTML='<div class=\'wrap\'><label for=\'query\'>Deep Search</label><input id=\'query\' type=\'search\' placeholder=\'Deep Search\' /><button id=\'submit\' type=\'button\'>Search</button><div id=\'result\'></div></div>';var input=root.getElementById('query');var submit=root.getElementById('submit');var result=root.getElementById('result');var applySearch=function(){var value=String(input.value||'').trim();result.textContent=value?'Result for '+value:'Result for empty';window.parent.postMessage({type:'mixed-search-result',value:value||'empty'},'*');};submit.addEventListener('click',applySearch);input.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();applySearch();}});</script></body></html>"
+    ></iframe>
+    <div id="result" role="status"></div>
+    <script>
+      window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (!data || data.type !== 'mixed-search-result') {
+          return;
+        }
+        const result = document.getElementById('result');
+        result.textContent = `Result for ${data.value}`;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-04-10T00:00:00.000Z",
+  "url": "https://example.com/",
+  "title": "Example Domain",
+  "viewport": {
+    "width": 1280,
+    "height": 720,
+    "devicePixelRatio": 1
+  },
+  "activeElement": {
+    "tagName": "BODY",
+    "text": "Example Domain"
+  },
+  "accessibility": {
+    "nodes": [
+      {
+        "selector": "body > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+        "role": "link",
+        "name": "More information...",
+        "disabled": false,
+        "focused": false
+      }
+    ]
+  },
+  "interactiveElements": [
+    {
+      "tagName": "A",
+      "role": "link",
+      "text": "More information...",
+      "name": "More information...",
+      "visible": true,
+      "disabled": false,
+      "obscured": false,
+      "stable": true,
+      "selector": "body > div:nth-of-type(1) > p:nth-of-type(2) > a:nth-of-type(1)",
+      "context": {
+        "sectionText": "Example Domain"
+      }
+    }
+  ],
+  "frames": [],
+  "shadowRoots": [],
+  "scrollables": [],
+  "overlays": [],
+  "loadingIndicators": []
+}

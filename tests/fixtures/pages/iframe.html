@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iframe Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+      }
+      .frame-box {
+        border: 1px solid #ddd;
+        padding: 12px;
+      }
+      iframe {
+        width: 100%;
+        height: 220px;
+        border: 1px solid #999;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Profile Portal</h1>
+    <p>This fixture embeds a child form inside an iframe.</p>
+    <div class="frame-box">
+      <iframe title="Profile Frame" name="profile-frame" src="iframe-child.html"></iframe>
+    </div>
+  </body>
+</html>

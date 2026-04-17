@@ -1,0 +1,6 @@
+node_modules/
+dist/
+output/
+coverage/
+.playwright-mcp/
+.ruff_cache/

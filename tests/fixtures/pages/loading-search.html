@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Loading Search Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 320px;
+        padding: 8px;
+        margin-bottom: 8px;
+      }
+      button {
+        padding: 8px 12px;
+      }
+      .loading {
+        margin-top: 12px;
+        color: #666;
+      }
+      #results {
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Catalog Search</h1>
+    <label for="query">Search</label>
+    <input id="query" type="search" placeholder="Search products" />
+    <button id="search">Search</button>
+    <div id="loading" class="loading" aria-busy="false"></div>
+    <div id="results" role="status"></div>
+
+    <script>
+      const query = document.getElementById('query');
+      const search = document.getElementById('search');
+      const loading = document.getElementById('loading');
+      const results = document.getElementById('results');
+
+      search.addEventListener('click', () => {
+        const value = query.value.trim();
+        loading.textContent = 'Loading...';
+        loading.setAttribute('aria-busy', 'true');
+        results.textContent = '';
+
+        setTimeout(() => {
+          loading.textContent = '';
+          loading.setAttribute('aria-busy', 'false');
+          results.textContent = value ? `Result for ${value}` : 'No query provided';
+        }, 400);
+      });
+    </script>
+  </body>
+</html>

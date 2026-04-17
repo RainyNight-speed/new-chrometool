@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://new-chrometool.local/smoke-gate.thresholds.schema.json",
+  "title": "Smoke Gate Threshold Config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "base": {
+      "$ref": "#/$defs/thresholds"
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/thresholds"
+      }
+    }
+  },
+  "$defs": {
+    "failureLayerRateMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "recoveryStrategyHitsMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "complexDomRegressionReasonHitsMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minTotalPaths": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minAdjustedSuccessRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minDomDetectionCoverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minComplexDomSuccessRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxComplexDomRegressionFlags": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxComplexDomRegressionReasonHits": {
+          "$ref": "#/$defs/complexDomRegressionReasonHitsMap"
+        },
+        "maxUnblockedFailureRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxBlockedRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxAverageSiteDurationMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxAdjustedRegression": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxHotBucketCount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxBotSuspectedRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxBotSignalCount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "warnOnlyChecks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "maxFailureLayerRate": {
+          "$ref": "#/$defs/failureLayerRateMap"
+        },
+        "maxRecoveryStrategyHits": {
+          "$ref": "#/$defs/recoveryStrategyHitsMap"
+        }
+      }
+    }
+  }
+}

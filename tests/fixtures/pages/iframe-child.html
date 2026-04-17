@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iframe Child Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 12px;
+      }
+      button {
+        padding: 8px 12px;
+      }
+      #status {
+        margin-top: 10px;
+        color: #0a5;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Profile Form</h2>
+    <label for="display-name">Display name</label>
+    <input id="display-name" type="text" placeholder="Your name" />
+    <button id="save">Save profile</button>
+    <div id="status"></div>
+
+    <script>
+      const save = document.getElementById('save');
+      const status = document.getElementById('status');
+      save.addEventListener('click', () => {
+        status.textContent = 'Saved';
+      });
+    </script>
+  </body>
+</html>

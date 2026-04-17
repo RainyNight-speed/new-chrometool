@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Modal Validation Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 320px;
+        padding: 8px;
+        margin-bottom: 8px;
+      }
+      button {
+        padding: 8px 12px;
+      }
+      .error {
+        color: #c00;
+        margin-top: 8px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.4);
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal-content {
+        background: #fff;
+        padding: 16px;
+        border-radius: 6px;
+        width: 320px;
+      }
+      #success {
+        margin-top: 12px;
+        color: #0a5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Subscription</h1>
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="name@example.com" />
+    <button id="submit">Submit</button>
+    <div id="error" class="error" role="alert"></div>
+    <div id="success" data-success="true"></div>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <p>Confirm subscription?</p>
+        <button id="confirm">Confirm</button>
+        <button id="cancel">Cancel</button>
+      </div>
+    </div>
+
+    <script>
+      const email = document.getElementById('email');
+      const submit = document.getElementById('submit');
+      const error = document.getElementById('error');
+      const success = document.getElementById('success');
+      const modal = document.getElementById('modal');
+      const confirm = document.getElementById('confirm');
+      const cancel = document.getElementById('cancel');
+
+      const openModal = () => {
+        modal.classList.add('open');
+      };
+
+      const closeModal = () => {
+        modal.classList.remove('open');
+      };
+
+      submit.addEventListener('click', () => {
+        const value = email.value.trim();
+        if (!value) {
+          error.textContent = 'Email is required';
+          email.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        error.textContent = '';
+        email.removeAttribute('aria-invalid');
+        openModal();
+      });
+
+      confirm.addEventListener('click', () => {
+        closeModal();
+        success.textContent = 'Subscription confirmed';
+      });
+
+      cancel.addEventListener('click', () => {
+        closeModal();
+      });
+    </script>
+  </body>
+</html>

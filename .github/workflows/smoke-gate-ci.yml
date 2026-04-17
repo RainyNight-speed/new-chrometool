@@ -1,0 +1,74 @@
+name: smoke-gate-ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate smoke gate thresholds
+        run: pnpm smoke:gate:validate-config
+
+      - name: Run smoke suite
+        run: pnpm smoke:real-sites-cn --concurrency 2
+
+      - name: Generate template suggestions
+        run: pnpm smoke:template:suggest
+
+      - name: Generate smoke regression report
+        run: pnpm smoke:report
+
+      - name: Run smoke gate (ci profile)
+        run: pnpm smoke:gate:ci
+
+      - name: Publish smoke summary
+        if: always()
+        run: |
+          if [ -f output/real-sites-cn/smoke-report.md ]; then
+            cat output/real-sites-cn/smoke-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Smoke report markdown not found." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-reports
+          path: |
+            output/real-sites-cn/smoke-latest.json
+            output/real-sites-cn/smoke-compare.json
+            output/real-sites-cn/smoke-trend.json
+            output/real-sites-cn/smoke-history.json
+            output/real-sites-cn/smoke-baseline-audit.json
+            output/real-sites-cn/smoke-template-suggestions.json
+            output/real-sites-cn/smoke-report.json
+            output/real-sites-cn/smoke-report.md
+            output/real-sites-cn/smoke-history-retention.json
+          if-no-files-found: warn
